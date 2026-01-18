@@ -1,0 +1,601 @@
+{
+	"info": {
+		"_postman_id": "swifteats-api-collection",
+		"name": "SwiftEats Platform API",
+		"description": "Complete API collection for SwiftEats food delivery platform microservices",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Order Service",
+			"item": [
+				{
+					"name": "Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"restaurantId\": \"rest-001\",\n  \"items\": [\n    {\n      \"menuItemId\": \"item-001\",\n      \"name\": \"Butter Chicken\",\n      \"quantity\": 2,\n      \"price\": 100\n    },\n    {\n      \"menuItemId\": \"item-005\",\n      \"name\": \"Naan\",\n      \"quantity\": 4,\n      \"price\": 30\n    }\n  ],\n  \"totalAmount\": 320,\n  \"deliveryAddress\": \"123 Main Street, Mumbai, Maharashtra 400001\"\n}"
+						},
+						"url": {
+							"raw": "{{orderServiceUrl}}/api/orders",
+							"host": [
+								"{{orderServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							]
+						},
+						"description": "Creates a new food delivery order"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderServiceUrl}}/api/orders/{{orderId}}",
+							"host": [
+								"{{orderServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"{{orderId}}"
+							]
+						},
+						"description": "Retrieves an order by its ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Orders by Customer",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderServiceUrl}}/api/orders/customer/{{customerId}}",
+							"host": [
+								"{{orderServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"customer",
+								"{{customerId}}"
+							]
+						},
+						"description": "Retrieves all orders for a specific customer"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Order Status",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{orderServiceUrl}}/api/orders/{{orderId}}/status?status=PREPARING",
+							"host": [
+								"{{orderServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"{{orderId}}",
+								"status"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "PREPARING",
+									"description": "Valid values: PENDING, CONFIRMED, PREPARING, READY_FOR_PICKUP, OUT_FOR_DELIVERY, DELIVERED, CANCELLED"
+								}
+							]
+						},
+						"description": "Updates the status of an order"
+					},
+					"response": []
+				},
+				{
+					"name": "Assign Driver to Order",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{orderServiceUrl}}/api/orders/{{orderId}}/assign-driver?driverId={{driverId}}",
+							"host": [
+								"{{orderServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"{{orderId}}",
+								"assign-driver"
+							],
+							"query": [
+								{
+									"key": "driverId",
+									"value": "{{driverId}}"
+								}
+							]
+						},
+						"description": "Assigns a driver to an order"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderServiceUrl}}/actuator/health",
+							"host": [
+								"{{orderServiceUrl}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Checks the health status of order service"
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for order management"
+		},
+		{
+			"name": "Catalog Service",
+			"item": [
+				{
+					"name": "Create Restaurant",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Maharashtra Spice\",\n  \"description\": \"Authentic Maharashtrian cuisine\",\n  \"cuisineType\": \"Maharashtrian\",\n  \"address\": \"456 Food Street\",\n  \"city\": \"Mumbai\",\n  \"state\": \"Maharashtra\",\n  \"pincode\": \"400001\",\n  \"phone\": \"+91-9876543210\",\n  \"email\": \"info@maharashtraspice.com\",\n  \"rating\": 4.5,\n  \"totalRatings\": 150,\n  \"isActive\": true,\n  \"menuItems\": [\n    {\n      \"id\": \"item-001\",\n      \"name\": \"Vada Pav\",\n      \"description\": \"Spicy potato fritter in a bun\",\n      \"category\": \"Street Food\",\n      \"price\": 20,\n      \"isAvailable\": true,\n      \"preparationTimeMinutes\": 5\n    },\n    {\n      \"id\": \"item-002\",\n      \"name\": \"Pav Bhaji\",\n      \"description\": \"Spicy vegetable curry with bread\",\n      \"category\": \"Main Course\",\n      \"price\": 70,\n      \"isAvailable\": true,\n      \"preparationTimeMinutes\": 15\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{catalogServiceUrl}}/api/restaurants",
+							"host": [
+								"{{catalogServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"restaurants"
+							]
+						},
+						"description": "Creates a new restaurant with menu items"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Restaurant by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{catalogServiceUrl}}/api/restaurants/{{restaurantId}}",
+							"host": [
+								"{{catalogServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"restaurants",
+								"{{restaurantId}}"
+							]
+						},
+						"description": "Retrieves a restaurant by its ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Restaurants by City",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{catalogServiceUrl}}/api/restaurants/city/Mumbai",
+							"host": [
+								"{{catalogServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"restaurants",
+								"city",
+								"Mumbai"
+							]
+						},
+						"description": "Retrieves all active restaurants in a city"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Restaurants by Cuisine",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{catalogServiceUrl}}/api/restaurants/cuisine/Maharashtrian",
+							"host": [
+								"{{catalogServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"restaurants",
+								"cuisine",
+								"Maharashtrian"
+							]
+						},
+						"description": "Retrieves restaurants by cuisine type"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{catalogServiceUrl}}/api/restaurants/search?name=Spice",
+							"host": [
+								"{{catalogServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"restaurants",
+								"search"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "Spice"
+								}
+							]
+						},
+						"description": "Searches restaurants by name"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Restaurant Menu",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{catalogServiceUrl}}/api/restaurants/{{restaurantId}}/menu",
+							"host": [
+								"{{catalogServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"restaurants",
+								"{{restaurantId}}",
+								"menu"
+							]
+						},
+						"description": "Retrieves all menu items for a restaurant"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Menu Item",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{catalogServiceUrl}}/api/restaurants/{{restaurantId}}/menu/{{menuItemId}}",
+							"host": [
+								"{{catalogServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"restaurants",
+								"{{restaurantId}}",
+								"menu",
+								"{{menuItemId}}"
+							]
+						},
+						"description": "Retrieves a specific menu item"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Restaurant",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Maharashtra Spice Updated\",\n  \"description\": \"Updated description\",\n  \"cuisineType\": \"Maharashtrian\",\n  \"address\": \"456 Food Street\",\n  \"city\": \"Mumbai\",\n  \"state\": \"Maharashtra\",\n  \"pincode\": \"400001\",\n  \"phone\": \"+91-9876543210\",\n  \"email\": \"info@maharashtraspice.com\",\n  \"rating\": 4.6,\n  \"totalRatings\": 200,\n  \"isActive\": true\n}"
+						},
+						"url": {
+							"raw": "{{catalogServiceUrl}}/api/restaurants/{{restaurantId}}",
+							"host": [
+								"{{catalogServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"restaurants",
+								"{{restaurantId}}"
+							]
+						},
+						"description": "Updates restaurant information"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{catalogServiceUrl}}/actuator/health",
+							"host": [
+								"{{catalogServiceUrl}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Checks the health status of catalog service"
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for restaurant and menu catalog"
+		},
+		{
+			"name": "Tracking Service",
+			"item": [
+				{
+					"name": "Update Driver Location",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"driverId\": \"{{driverId}}\",\n  \"latitude\": 19.0760,\n  \"longitude\": 72.8777,\n  \"orderId\": \"{{orderId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{trackingServiceUrl}}/api/tracking/location",
+							"host": [
+								"{{trackingServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"tracking",
+								"location"
+							]
+						},
+						"description": "Updates GPS location of a driver"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Driver Location",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{trackingServiceUrl}}/api/tracking/driver/{{driverId}}",
+							"host": [
+								"{{trackingServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"tracking",
+								"driver",
+								"{{driverId}}"
+							]
+						},
+						"description": "Retrieves current location of a driver"
+					},
+					"response": []
+				},
+				{
+					"name": "Find Nearby Drivers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{trackingServiceUrl}}/api/tracking/nearby?latitude=19.0760&longitude=72.8777&radiusKm=5.0",
+							"host": [
+								"{{trackingServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"tracking",
+								"nearby"
+							],
+							"query": [
+								{
+									"key": "latitude",
+									"value": "19.0760",
+									"description": "Center latitude"
+								},
+								{
+									"key": "longitude",
+									"value": "72.8777",
+									"description": "Center longitude"
+								},
+								{
+									"key": "radiusKm",
+									"value": "5.0",
+									"description": "Search radius in kilometers"
+								}
+							]
+						},
+						"description": "Finds drivers within a radius of a location"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Distance to Location",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{trackingServiceUrl}}/api/tracking/distance?driverId={{driverId}}&latitude=19.0760&longitude=72.8777",
+							"host": [
+								"{{trackingServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"tracking",
+								"distance"
+							],
+							"query": [
+								{
+									"key": "driverId",
+									"value": "{{driverId}}"
+								},
+								{
+									"key": "latitude",
+									"value": "19.0760"
+								},
+								{
+									"key": "longitude",
+									"value": "72.8777"
+								}
+							]
+						},
+						"description": "Calculates distance from driver to a location"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Active Drivers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{trackingServiceUrl}}/api/tracking/drivers",
+							"host": [
+								"{{trackingServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"tracking",
+								"drivers"
+							]
+						},
+						"description": "Retrieves all active drivers being tracked"
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Driver from Tracking",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{trackingServiceUrl}}/api/tracking/driver/{{driverId}}",
+							"host": [
+								"{{trackingServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"tracking",
+								"driver",
+								"{{driverId}}"
+							]
+						},
+						"description": "Removes a driver from tracking (e.g., when driver goes offline)"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{trackingServiceUrl}}/actuator/health",
+							"host": [
+								"{{trackingServiceUrl}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Checks the health status of tracking service"
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for GPS tracking and location services"
+		}
+	],
+	"variable": [
+		{
+			"key": "orderServiceUrl",
+			"value": "http://localhost:8081",
+			"type": "string"
+		},
+		{
+			"key": "catalogServiceUrl",
+			"value": "http://localhost:8082",
+			"type": "string"
+		},
+		{
+			"key": "trackingServiceUrl",
+			"value": "http://localhost:8083",
+			"type": "string"
+		},
+		{
+			"key": "customerId",
+			"value": "customer-001",
+			"type": "string"
+		},
+		{
+			"key": "orderId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "restaurantId",
+			"value": "rest-001",
+			"type": "string"
+		},
+		{
+			"key": "driverId",
+			"value": "driver-001",
+			"type": "string"
+		},
+		{
+			"key": "menuItemId",
+			"value": "item-001",
+			"type": "string"
+		}
+	]
+}

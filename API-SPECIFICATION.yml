@@ -1,0 +1,169 @@
+openapi: 3.0.3
+info:
+  title: SwiftEats Platform API
+  description: High-performance food delivery platform API specification
+  version: 1.0.0
+  contact:
+    name: SwiftEats Team
+
+servers:
+  - url: http://localhost:8081
+    description: Order Service
+  - url: http://localhost:8082
+    description: Catalog Service
+  - url: http://localhost:8083
+    description: Tracking Service
+
+tags:
+  - name: Orders
+    description: Order management operations
+  - name: Catalog
+    description: Restaurant and menu browsing
+  - name: Tracking
+    description: GPS tracking and location services
+
+paths:
+  /api/orders:
+    post:
+      tags:
+        - Orders
+      summary: Create a new order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderDTO'
+      responses:
+        '201':
+          description: Order created successfully
+        '400':
+          description: Invalid request
+
+    get:
+      tags:
+        - Orders
+      summary: Get all orders
+      responses:
+        '200':
+          description: List of orders
+
+  /api/orders/{id}:
+    get:
+      tags:
+        - Orders
+      summary: Get order by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order found
+        '404':
+          description: Order not found
+
+  /api/restaurants/city/{city}:
+    get:
+      tags:
+        - Catalog
+      summary: Get restaurants by city
+      parameters:
+        - name: city
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of restaurants
+
+  /api/tracking/location:
+    post:
+      tags:
+        - Tracking
+      summary: Update driver location
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocationDTO'
+      responses:
+        '200':
+          description: Location updated successfully
+
+  /api/tracking/driver/{driverId}:
+    get:
+      tags:
+        - Tracking
+      summary: Get driver location
+      parameters:
+        - name: driverId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Driver location found
+        '404':
+          description: Driver not found
+
+components:
+  schemas:
+    OrderDTO:
+      type: object
+      required:
+        - customerId
+        - restaurantId
+        - items
+        - totalAmount
+        - deliveryAddress
+      properties:
+        customerId:
+          type: string
+        restaurantId:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemDTO'
+        totalAmount:
+          type: number
+          format: decimal
+        deliveryAddress:
+          type: string
+
+    OrderItemDTO:
+      type: object
+      properties:
+        menuItemId:
+          type: string
+        name:
+          type: string
+        quantity:
+          type: integer
+        price:
+          type: number
+          format: decimal
+
+    LocationDTO:
+      type: object
+      required:
+        - driverId
+        - latitude
+        - longitude
+      properties:
+        driverId:
+          type: string
+        orderId:
+          type: string
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double

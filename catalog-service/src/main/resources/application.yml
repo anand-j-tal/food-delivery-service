@@ -1,0 +1,42 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: catalog-service
+  
+  data:
+    mongodb:
+      uri: mongodb://swifteats:swifteats123@localhost:27017/swifteats_catalog?authSource=admin
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  
+  cache:
+    type: redis
+    redis:
+      time-to-live: 300000 # 5 minutes
+      cache-null-values: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,caches
+  endpoint:
+    health:
+      show-details: always
+
+# Performance tuning for <200ms P99 latency
+catalog:
+  cache:
+    enabled: true
+    ttl-seconds: 300
+  performance:
+    max-query-time-ms: 200

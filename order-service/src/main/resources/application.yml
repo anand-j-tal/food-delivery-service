@@ -1,0 +1,60 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: order-service
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5433/swifteats_orders
+    username: swifteats
+    password: swifteats123
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-test-query: SELECT 1
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: swifteats
+    password: swifteats123
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# Transactional Outbox Configuration
+outbox:
+  polling:
+    interval-ms: 5000
+    batch-size: 10
+
+# Mock Payment Gateway Configuration
+payment:
+  gateway:
+    url: http://localhost:8084/payment
+    timeout-ms: 5000
+    retry:
+      max-attempts: 3
+      backoff-ms: 1000

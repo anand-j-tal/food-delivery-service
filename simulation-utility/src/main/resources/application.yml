@@ -1,0 +1,47 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: simulation-utility
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5433/swifteats_orders
+    username: swifteats
+    password: swifteats123
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-test-query: SELECT 1
+  
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+# Simulation Configuration
+simulation:
+  enabled: true
+  bootstrap:
+    customers: 50
+    drivers: 50
+    restaurants: 50
+  orders:
+    count: 50
+  gps:
+    enabled: true
+    update-interval-seconds: 5
+    total-updates-per-second: 10
+
+# Service URLs
+services:
+  order-service: http://localhost:8081
+  catalog-service: http://localhost:8082
+  tracking-service: http://localhost:8083

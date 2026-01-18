@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  # PostgreSQL for order-service
+  postgres:
+    image: postgres:15-alpine
+    container_name: swifteats-postgres
+    environment:
+      POSTGRES_DB: swifteats_orders
+      POSTGRES_USER: swifteats
+      POSTGRES_PASSWORD: swifteats123
+    ports:
+      - "5433:5432"  # Map host port 5433 to container port 5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U swifteats"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MongoDB for catalog-service
+  mongodb:
+    image: mongo:7.0
+    container_name: swifteats-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: swifteats
+      MONGO_INITDB_ROOT_PASSWORD: swifteats123
+      MONGO_INITDB_DATABASE: swifteats_catalog
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching and geospatial tracking
+  redis:
+    image: redis:7-alpine
+    container_name: swifteats-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # RabbitMQ for event-driven communication
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: swifteats-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: swifteats
+      RABBITMQ_DEFAULT_PASS: swifteats123
+    ports:
+      - "5672:5672"   # AMQP port
+      - "15672:15672" # Management UI
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  mongodb_data:
+  redis_data:
+  rabbitmq_data:
